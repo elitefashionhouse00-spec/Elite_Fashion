@@ -1,7 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react'
-import cloth from '../assets/cloth.jpeg'
 import Navbar from '../Layouts/Navbar';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { getDatabase, ref, onValue } from "firebase/database";
 import { useSelector } from 'react-redux';
 import { Hearts } from 'react-loader-spinner';
@@ -10,6 +9,14 @@ import { Hearts } from 'react-loader-spinner';
 
 
 function Products() {
+
+  let data = useSelector(state=> state.name1.value)
+  const navigate = useNavigate()
+  useEffect(()=>{
+    if(data == null){
+      navigate("/login")
+    }
+  },[])
 
   const db = getDatabase();
   let [price1, setPrice1] = useState('')

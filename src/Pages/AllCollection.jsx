@@ -11,6 +11,15 @@ import { CircularProgress } from 'react-loader-spinner';
 
 function AllCollection() {
 
+    
+  let data = useSelector(state=> state.name1.value)
+  const navigate = useNavigate()
+  useEffect(()=>{
+    if(data == null){
+      navigate("/login")
+    }
+  },[])
+
     const style = {
         position: 'absolute',
         top: '50%',

@@ -13,6 +13,15 @@ import { useNavigate } from 'react-router-dom';
 
 function InputField() {
 
+  
+    let data = useSelector(state=> state.name1.value)
+    const navigate = useNavigate()
+    useEffect(()=>{
+      if(data == null){
+        navigate("/login")
+      }
+    },[])
+
   let [image, setImage] = useState(null)
   let [code, setCode] = useState('')
   let [colors, setColors] = useState('')
@@ -24,7 +33,7 @@ function InputField() {
   let [loader, setLoader] = useState(false)
 
   const db = getDatabase();
-  const navigate = useNavigate()
+  
 
   let save = () => {
 

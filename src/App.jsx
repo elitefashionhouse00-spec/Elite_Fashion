@@ -12,6 +12,8 @@ import { getDatabase, ref, onValue } from "firebase/database";
 import { useDispatch, useSelector } from 'react-redux';
 import { informations } from './CounterSlice';
 import AllCollection from './Pages/AllCollection';
+import Registration from './Pages/Registration';
+import Login from './Pages/Login';
 
 function App() {
 
@@ -47,6 +49,8 @@ function App() {
         <Route path='/search' element={<Search/>}></Route>
         <Route path='/allcollection' element={<AllCollection/>}></Route>
         <Route path='/' element={<Products/>}></Route>
+        <Route path='/registration' element={<Registration/>}></Route>
+        <Route path='/login' element={<Login/>}></Route>
       </Route>
     )
   );

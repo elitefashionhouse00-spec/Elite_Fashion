@@ -14,6 +14,13 @@ import { CircularProgress } from 'react-loader-spinner';
 function Search() {
 
 
+    let data = useSelector(state => state.name1.value)
+    const navigate = useNavigate()
+    useEffect(() => {
+        if (data == null) {
+            navigate("/login")
+        }
+    }, [])
 
     const style = {
         position: 'absolute',
