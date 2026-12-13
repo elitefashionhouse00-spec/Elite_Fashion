@@ -6,6 +6,7 @@ import { Oval } from 'react-loader-spinner';
 import { useDispatch } from 'react-redux';
 import { userinfo } from '../Protocol';
 
+
 function Login() {
 
 
@@ -16,13 +17,19 @@ function Login() {
     let [loader, setLoader] = useState(false)
     let dispatch = useDispatch()
 
+
+
+
+
+
+
     let login = () => {
         setLoader(true)
-        console.log(email, password)
         signInWithEmailAndPassword(auth, email, password)
             .then((userCredential) => {
                 // Signed in 
                 const user = userCredential.user;
+                console.log(user)
                 setLoader(false)
                 // ...
                 if (user.emailVerified) {
@@ -30,12 +37,12 @@ function Login() {
                     setTimeout(() => {
                         navegate("/")
                     }, 1000);
-                    let local =  localStorage.setItem("user",JSON.stringify(user))
-                    dispatch(userinfo(user))
-                }else{
+                    let local = localStorage.setItem("user", JSON.stringify(user.email))
+                    dispatch(userinfo(user.email))
+                } else {
                     toast.error("Verify your Email")
                 }
-                
+
             })
             .catch((error) => {
                 setLoader(false)
@@ -45,6 +52,10 @@ function Login() {
             });
 
     }
+
+
+
+
 
     return (
         <>
@@ -59,7 +70,6 @@ function Login() {
                         <label htmlFor="password" className='block mb-1.5 text-sm font-medium text-slate-700'>Password:</label>
                         <input type="password" name="" id="password" placeholder='Enter Your Password' className='w-full py-3 px-4 rounded-xl bg-slate-50 text-slate-900 outline-none focus:bg-white focus:ring-4 focus:ring-indigo-100 border border-slate-200! focus:border-indigo-500!' onChange={(e) => setPassword(e.target.value)} />
                     </div>
-                    <p className='font-[inter] w-full text-right text-sm font-medium text-indigo-600 cursor-pointer'>Forgot Password?</p>
                     {
                         loader
                             ? <div className='mx-auto my-1.5'>
@@ -81,6 +91,9 @@ function Login() {
                 </div>
             </div>
             <ToastContainer />
+
+
+
         </>
     )
 }

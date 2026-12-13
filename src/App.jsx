@@ -14,6 +14,7 @@ import { informations } from './CounterSlice';
 import AllCollection from './Pages/AllCollection';
 import Registration from './Pages/Registration';
 import Login from './Pages/Login';
+import Settings from './Pages/Settings';
 
 function App() {
 
@@ -51,6 +52,7 @@ function App() {
         <Route path='/' element={<Products/>}></Route>
         <Route path='/registration' element={<Registration/>}></Route>
         <Route path='/login' element={<Login/>}></Route>
+        <Route path='/settings' element={<Settings/>}></Route>
       </Route>
     )
   );

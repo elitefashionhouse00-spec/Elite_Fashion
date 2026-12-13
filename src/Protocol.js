@@ -9,11 +9,14 @@ export const userinformation = createSlice({
         userinfo: (state,action)=>{
             state.value = action.payload
         },
+        userinfo2:(state,action)=>{
+            state.value = action.payload
+        }
     }
 })
 
 
-export const { userinfo } = userinformation.actions
+export const { userinfo,userinfo2 } = userinformation.actions
 
 
 

@@ -24,7 +24,7 @@ function Navbar() {
                 </div>
                 <div className='flex items-center gap-x-3'>
                     <Link to={"/search"}><FaSearch className='text-xl text-[#fdfdfefa]' /></Link>
-                    
+
                     {
                         nav
                             ?
@@ -40,11 +40,12 @@ function Navbar() {
             <div className={`${nav ? "max-h-75 opacity-100" : 'max-h-0 opacity-0'} z-10 absolute w-full overflow-hidden  transition-all duration-500 ease-in-out`}>
                 <ul className='font-[inter] text-base font-medium text-blue-500 bg-blue-100 flex flex-col gap-y-2.5 items-center py-6.5'>
                     <Link to={"/"}><li className='bg-blue-300 inline-block w-50 text-center py-1.5 rounded-md cursor-pointer'>Home</li></Link>
-                   <Link to={"/allcollection"}><li className='bg-blue-300 inline-block w-50 text-center py-1.5 rounded-md cursor-pointer'>All Collection</li></Link>
-                   <Link to={"/search"}><li className='bg-blue-300 inline-block w-50 text-center py-1.5 rounded-md cursor-pointer'>Search by Code</li></Link>
-                    
+                    <Link to={"/allcollection"}><li className='bg-blue-300 inline-block w-50 text-center py-1.5 rounded-md cursor-pointer'>All Collection</li></Link>
+                    <Link to={"/search"}><li className='bg-blue-300 inline-block w-50 text-center py-1.5 rounded-md cursor-pointer'>Search by Code</li></Link>
+
                     <Link to={"/inputfield"}><li className='bg-blue-300 inline-block w-50 text-center py-1.5 rounded-md cursor-pointer'>Add New Collection</li></Link>
-                    <li className='bg-blue-300 inline-block w-50 text-center py-1.5 rounded-md cursor-pointer'>Settings</li>
+                    <Link to={"/settings"}><li className='bg-blue-300 inline-block w-50 text-center py-1.5 rounded-md cursor-pointer'>Settings</li></Link>
+
                 </ul>
             </div>
         </>
