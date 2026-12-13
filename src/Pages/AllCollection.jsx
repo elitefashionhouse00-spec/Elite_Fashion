@@ -8,18 +8,20 @@ import Modal from '@mui/material/Modal';
 import { toast, ToastContainer } from 'react-toastify';
 import { CircularProgress } from 'react-loader-spinner';
 import { useNavigate } from 'react-router-dom';
+import { MdArrowForwardIos, MdOutlineArrowBackIos } from "react-icons/md";
+
 
 
 function AllCollection() {
 
-    
-  let data = useSelector(state=> state.name1.value)
-  const navigate = useNavigate()
-  useEffect(()=>{
-    if(data == null){
-      navigate("/login")
-    }
-  },[])
+
+    let data = useSelector(state => state.name1.value)
+    const navigate = useNavigate()
+    useEffect(() => {
+        if (data == null) {
+            navigate("/login")
+        }
+    }, [])
 
     const style = {
         position: 'absolute',
@@ -139,6 +141,24 @@ function AllCollection() {
             })
     }
 
+    let [count,setCount] = useState(0)
+
+    let plus = ()=>{
+        setCount(prev=>
+            prev < arr[index].Image.length-1 ? prev+1: 0
+        )
+    }
+    
+    let minus = ()=>{
+        setCount(prev=> 
+            prev > 0 ? prev-1 : arr[index].Image.length-1
+        )
+    }
+    
+
+
+
+
     return (
         <>
             <Navbar />
@@ -173,13 +193,19 @@ function AllCollection() {
                             <div className="w-9/10 overflow-hidden rounded-[18px] border border-[#eee] bg-white font-[Arial] text-[#202124] shadow-[0_8px_30px_rgba(0,0,0,0.07)] my-6 mx-auto py-7">
 
 
-                                <div className="mx-auto relative w-50 lg:w-60 xl:w-70 2xl:w-80 h-60.5 lg:h-70.5 xl:h-80.5 2xl:h-90.5 bg-[#f7f7f7] p-3">
-                                    <img
-                                        src={arr[index].Image}
-                                        alt="Product 507"
-                                        className="h-full w-full rounded-xl object-top object-cover"
-                                    />
+                                <div className='flex items-center justify-center gap-x-6'>
+                                    <div className='inline-block p-3 rounded-full shadow-[0_8px_30px_rgba(0,0,0,0.07)]' onClick={minus}><MdOutlineArrowBackIos className='text-2xl' /></div>
+                                    <div className=" relative w-50 lg:w-60 xl:w-70 2xl:w-80 h-60.5 lg:h-70.5 xl:h-80.5 2xl:h-90.5 bg-[#f7f7f7] p-3">
+                                        <img
+                                            src={arr[index].Image[count]}
+                                            alt="Product 507"
+                                            className="h-full w-full rounded-xl object-top object-cover"
+                                        />
+                                    </div>
+                                    <div className='inline-block p-3 rounded-full shadow-[0_8px_30px_rgba(0,0,0,0.07)]' onClick={plus}><MdArrowForwardIos className='text-2xl ' /></div>
                                 </div>
+
+
 
 
                                 <div className="pt-4 px-4">
@@ -191,7 +217,7 @@ function AllCollection() {
                                     <div>
 
 
-                                        <h2 className="my-3 text-xl font-semibold">
+                                        <h2 className="my-3 text-xl font-semibold font-[inter]">
                                             Product Details
                                         </h2>
                                     </div>
@@ -200,37 +226,41 @@ function AllCollection() {
                                     <div className="flex flex-col">
 
                                         <div className="flex items-center justify-between gap-2 border-b border-[#f0f0f0] py-1">
-                                            <span className="text-[13px] text-[#777]">Color</span>
-                                            <span className="text-right text-[13px] font-semibold">
+                                            <span className="text-[13px] text-[#777] font-[inter]">Color</span>
+                                            <span className="text-right text-[13px] font-semibold font-[inter]">
                                                 {arr[index].Colors}
                                             </span>
                                         </div>
 
                                         <div className="flex items-center justify-between gap-2 border-b border-[#f0f0f0] py-1">
-                                            <span className="text-[13px] text-[#777]">Pant</span>
-                                            <span className="text-right text-[13px] font-semibold">
+                                            <span className="text-[13px] text-[#777] font-[inter]">Pant</span>
+                                            <span className="text-right text-[13px] font-semibold font-[inter]">
                                                 {arr[index].Pant}
                                             </span>
                                         </div>
 
                                         <div className="flex items-center justify-between gap-2 border-b border-[#f0f0f0] py-1">
-                                            <span className="text-[13px] text-[#777]">Orna</span>
-                                            <span className="text-right text-[13px] font-semibold">
+                                            <span className="text-[13px] text-[#777] font-[inter]">Orna</span>
+                                            <span className="text-right text-[13px] font-semibold font-[inter]">
                                                 {arr[index].Orna}
                                             </span>
                                         </div>
 
                                         <div className="flex items-center justify-between gap-2 border-b border-[#f0f0f0] py-1">
-                                            <span className="text-[13px] text-[#777]">
+                                            <span className="text-[13px] text-[#777] font-[inter]">
                                                 Collected From
                                             </span>
-                                            <span className="text-right text-[13px] font-semibold">
+                                            <span className="text-right text-[13px] font-semibold font-[inter]">
                                                 {arr[index].Collect}
                                             </span>
                                         </div>
 
                                     </div>
 
+
+                                    <div className='border-b border-[#f0f0f0] py-1'>
+                                        <p className='text-center text-[13px] font-semibold font-[inter]'>{arr[index].TextArea}</p>
+                                    </div>
 
                                     <div className="mt-3 flex items-center justify-between rounded-sm bg-[#f7f9fc] px-3 py-1">
                                         <span className="text-[13px] text-[#777]">

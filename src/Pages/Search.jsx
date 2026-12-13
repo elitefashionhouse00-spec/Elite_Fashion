@@ -8,6 +8,7 @@ import Box from '@mui/material/Box';
 import Modal from '@mui/material/Modal';
 import { toast, ToastContainer } from 'react-toastify';
 import { CircularProgress } from 'react-loader-spinner';
+import { MdArrowForwardIos, MdOutlineArrowBackIos } from 'react-icons/md';
 
 
 
@@ -154,7 +155,19 @@ function Search() {
     }, [arr, searchInp])
 
 
+    let [count, setCount] = useState(0)
 
+    let plus = () => {
+        setCount(prev =>
+            prev < result[0].Image.length - 1 ? prev + 1 : 0
+        )
+    }
+console.log(result)
+    let minus = () => {
+        setCount(prev =>
+            prev > 0 ? prev - 1 : result[0].Image.length - 1
+        )
+    }
 
     return (
         <>
@@ -176,12 +189,16 @@ function Search() {
                         return <div key={index} className="w-9/10 overflow-hidden rounded-[18px] border border-[#eee] bg-white font-[Arial] text-[#202124] shadow-[0_8px_30px_rgba(0,0,0,0.07)] my-10 mx-auto py-7">
 
 
-                            <div className="mx-auto relative w-50 lg:w-60 xl:w-70 2xl:w-80 h-60.5 lg:h-70.5 xl:h-80.5 2xl:h-90.5 bg-[#f7f7f7] p-3">
-                                <img
-                                    src={item.Image}
-                                    alt="Product 507"
-                                    className="h-full w-full rounded-xl object-top object-cover"
-                                />
+                            <div className='flex items-center justify-center gap-x-6'>
+                                <div className='inline-block p-3 rounded-full shadow-[0_8px_30px_rgba(0,0,0,0.07)]' onClick={minus}><MdOutlineArrowBackIos className='text-2xl' /></div>
+                                <div className=" relative w-50 lg:w-60 xl:w-70 2xl:w-80 h-60.5 lg:h-70.5 xl:h-80.5 2xl:h-90.5 bg-[#f7f7f7] p-3">
+                                    <img
+                                        src={item.Image[count]}
+                                        alt="Product 507"
+                                        className="h-full w-full rounded-xl object-top object-cover"
+                                    />
+                                </div>
+                                <div className='inline-block p-3 rounded-full shadow-[0_8px_30px_rgba(0,0,0,0.07)]' onClick={plus}><MdArrowForwardIos className='text-2xl ' /></div>
                             </div>
 
 

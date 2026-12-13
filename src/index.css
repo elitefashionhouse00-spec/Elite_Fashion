@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 input{
-  border: 1px solid rgb(172, 172, 172);
+  border: 1px solid #acacac;
   width: 100%;
   padding: 8px 12px;
   border-radius: 8px;
